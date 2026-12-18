@@ -7,9 +7,9 @@
   <meta name="description" content="Five nonfiction books a day, with chapter-based readings you can read or listen to.">
   <title>The Daily Five | Ghosty</title>
   <link rel="icon" href="icons/ghosty.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=media-icons">
   <script src="js/books.js" defer></script>
-  <script src="js/reader.js" defer></script>
+  <script src="js/reader.js?v=media-icons" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -101,14 +101,26 @@
       </div>
       <div class="reader-navigation" role="group" aria-label="Chapter and playback controls">
         <button id="chapter-previous" class="reader-button chapter-button" type="button" aria-label="Previous chapter" title="Previous chapter">
-          <span class="chapter-arrow" aria-hidden="true"></span>
+          <svg class="media-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <rect x="4" y="5" width="2.5" height="14" rx="1"></rect>
+            <path d="M18.5 5.7a1 1 0 0 1 1.5.9v10.8a1 1 0 0 1-1.5.9l-9.2-5.4a1 1 0 0 1 0-1.8z"></path>
+          </svg>
         </button>
         <button id="reader-listen" class="reader-button listen-button" type="button">
-          <span class="playback-icon" aria-hidden="true"></span>
+          <svg class="media-icon" id="reader-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M7 5.8a1 1 0 0 1 1.5-.9l11 6.2a1 1 0 0 1 0 1.8l-11 6.2a1 1 0 0 1-1.5-.9z"></path>
+          </svg>
+          <svg class="media-icon" id="reader-pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" hidden>
+            <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+            <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+          </svg>
           <span id="reader-listen-label">Listen</span>
         </button>
         <button id="chapter-next" class="reader-button chapter-button" type="button" aria-label="Next chapter" title="Next chapter">
-          <span class="chapter-arrow" aria-hidden="true"></span>
+          <svg class="media-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M5.5 5.7a1 1 0 0 0-1.5.9v10.8a1 1 0 0 0 1.5.9l9.2-5.4a1 1 0 0 0 0-1.8z"></path>
+            <rect x="17.5" y="5" width="2.5" height="14" rx="1"></rect>
+          </svg>
         </button>
       </div>
       <label id="reader-rate-label">Speed <select id="reader-rate" aria-label="Playback speed">

@@ -223,12 +223,9 @@ body:has(#reader[open]) { overflow: hidden; }
 .reader-button:disabled { opacity: .45; cursor: default; }
 .reader-dock :is(button, select):focus-visible { outline: 2px solid var(--reader-accent); outline-offset: 3px; }
 .chapter-button { display: grid; place-items: center; padding: 0; width: 44px; height: 44px; border-radius: 50%; }
-.chapter-arrow { width: 8px; height: 8px; border: solid currentColor; border-width: 2px 2px 0 0; transform: translateX(-1px) rotate(45deg); }
-#chapter-previous .chapter-arrow { transform: translateX(1px) rotate(-135deg); }
+.media-icon { display: block; flex: none; }
 .listen-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 112px; min-height: 46px; padding: 7px 16px; border-color: transparent; border-radius: 999px; background: var(--reader-accent); color: var(--player-ink); }
 .listen-button:enabled:hover { background: color-mix(in srgb, var(--reader-accent) 90%, var(--reader-ink)); color: var(--player-ink); border-color: transparent; }
-.playback-icon { width: 12px; height: 13px; background: currentColor; clip-path: polygon(12% 0, 100% 50%, 12% 100%); }
-.listen-button[data-playing] .playback-icon { background: transparent; clip-path: none; border-inline: 3px solid currentColor; width: 10px; }
 .reader-picker { display: none; }
 #reader-rate-label { grid-area: speed; justify-self: end; display: flex; align-items: center; gap: 9px; font-size: .79rem; color: var(--reader-secondary); }
 #reader-rate-label select { padding: 7px 8px; min-height: 36px; border-radius: 8px; }

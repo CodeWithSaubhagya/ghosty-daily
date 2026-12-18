@@ -8,6 +8,8 @@ function createReader() {
   const picker = byId('chapter-picker');
   const listen = byId('reader-listen');
   const listenLabel = byId('reader-listen-label');
+  const playIcon = byId('reader-play-icon');
+  const pauseIcon = byId('reader-pause-icon');
   const meter = byId('reader-meter');
   const settings = dialog.querySelector('.reader-settings');
   const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
@@ -166,8 +168,10 @@ function createReader() {
   }
 
   function setPlaybackLabel(label) {
+    const playing = label === 'Pause';
     listenLabel.textContent = label;
-    listen.toggleAttribute('data-playing', label === 'Pause');
+    playIcon.toggleAttribute('hidden', playing);
+    pauseIcon.toggleAttribute('hidden', !playing);
   }
 
   function speakNext(chapterIndex, paragraph) {
