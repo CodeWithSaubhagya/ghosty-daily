@@ -12,6 +12,10 @@ its smoke test on a GitHub-hosted Android emulator. Run the workflow from the
 Actions tab. The workflow artifact is a test build. Use the signed APK from
 the repository’s Releases page for installation and future updates.
 
+To sign a downloaded workflow artifact with your existing key without running
+Gradle or an emulator, run `npm run build:android -- /absolute/path/to/app-release.apk`.
+Signing uses the Android SDK Build-Tools and JDK. It does not need Android Studio.
+
 ## Build a signed APK locally
 
 Set `ANDROID_HOME` to the Android SDK and `JAVA_HOME` to JDK 17. Install Android

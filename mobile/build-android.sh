@@ -10,6 +10,12 @@ keystore="$signing_dir/ghosty.p12"
 password_file="$signing_dir/password"
 tools_dir="$ANDROID_HOME/build-tools/${GHOSTY_ANDROID_BUILD_TOOLS:-36.0.0}"
 apk="dist/ghosty-android.apk"
+candidate="${1:-}"
+
+if [ "$#" -gt 1 ] || { [ -n "$candidate" ] && [ ! -f "$candidate" ]; }; then
+  printf '%s\n' 'Usage: npm run build:android -- [path/to/cloud-build.apk]' >&2
+  exit 1
+fi
 
 if [ ! -x "$tools_dir/apksigner" ]; then
   printf '%s\n' "apksigner is missing from $tools_dir" >&2
@@ -30,12 +36,15 @@ if [ ! -f "$keystore" ] || [ ! -f "$password_file" ]; then
   exit 1
 fi
 
-npm run prebuild:android -- --no-install
-(cd android && ./gradlew :app:assembleRelease \
-  -PreactNativeArchitectures=arm64-v8a,armeabi-v7a --max-workers=3 --console=plain)
+if [ -z "$candidate" ]; then
+  npm run prebuild:android -- --no-install
+  (cd android && ./gradlew :app:assembleRelease \
+    -PreactNativeArchitectures=arm64-v8a,armeabi-v7a --max-workers=3 --console=plain)
+  candidate=android/app/build/outputs/apk/release/app-release.apk
+fi
 mkdir -p dist
 "$tools_dir/apksigner" sign --ks "$keystore" --ks-key-alias ghosty \
   --ks-pass "file:$password_file" --key-pass "file:$password_file" \
-  --out "$apk" android/app/build/outputs/apk/release/app-release.apk
+  --out "$apk" "$candidate"
 "$tools_dir/apksigner" verify "$apk"
 printf 'Signed APK: %s\n' "$apk"
