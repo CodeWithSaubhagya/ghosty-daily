@@ -3,7 +3,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { BOOK_COUNT, MIN_WORDS, editionClock, findDailyBooks } from './edition.mjs';
+import { BOOK_COUNT, MIN_WORDS, editionClock, findDailyBooks, withBookInsights } from './edition.mjs';
 
 const RETRY_MS = 60_000;
 const CLOCK_CHECK_MS = 60_000;
@@ -57,7 +57,7 @@ export async function createEditionService({
     const current = editionClock(now());
     return {
       date: current.date,
-      books: edition?.date === current.date ? edition.books : [],
+      books: edition?.date === current.date ? edition.books.map(withBookInsights) : [],
       nextRefreshAt: current.nextRefreshAt,
     };
   }
@@ -94,6 +94,7 @@ const assets = new Map([
   ['/icons/ghosty.svg', ['icons/ghosty.svg', 'image/svg+xml']],
   ['/js/app.js', ['js/app.js', 'text/javascript']],
   ['/js/books.js', ['js/books.js', 'text/javascript']],
+  ['/js/book-insights.json', ['js/book-insights.json', 'application/json']],
   ['/js/reader.js', ['js/reader.js', 'text/javascript']],
 ]);
 

@@ -195,6 +195,19 @@ body:has(#reader[open]) { overflow: hidden; }
 .reading-chapter h3 { font: 400 clamp(1.8rem, 4vw, 2.55rem)/1.13 var(--display); margin: 5px 0 20px; letter-spacing: -.03em; }
 .reading-chapter p:not(.chapter-number) { font: var(--reader-font)/1.67 var(--display); margin-bottom: 1.02em; }
 .reading-chapter p:last-child { margin-bottom: 0; }
+.reading-insights h4 { margin: 0 0 8px; font-size: .86rem; font-weight: 750; color: var(--reader-accent); }
+.reading-insights ol { margin: 0 0 24px; padding-left: 1.35em; font: var(--reader-font)/1.6 var(--display); }
+.reading-insights li { padding-left: .24em; }
+.reading-insights li + li { margin-top: .65em; }
+.reading-insights li::marker { color: var(--reader-accent); }
+.insight-lesson, .insight-practice {
+  padding: 15px clamp(14px, 3vw, 24px);
+  border-radius: 0 10px 10px 0;
+  border-left: 3px solid var(--reader-accent);
+  background: var(--reader-control);
+}
+.insight-lesson { margin-bottom: 23px; }
+.insight-practice { border-left-color: var(--reader-line); }
 .reading-end { display: grid; justify-items: start; gap: 18px; padding-top: 27px; }
 .reading-end p { font-size: .85rem; }
 .reading-end a { color: var(--reader-accent); }

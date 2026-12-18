@@ -27,6 +27,9 @@ function createReader() {
   let paragraphIndex = 0;
   let saveTimer;
   let frame;
+  let includesInsights = false;
+  let insightsRequest;
+  let openRequest = 0;
 
   function readData(key) {
     try { return JSON.parse(localStorage.getItem(key)) ?? {}; }
@@ -41,7 +44,7 @@ function createReader() {
   function savePosition() {
     if (!book || !chapters.length) return;
     const paragraph = speech && spokenChapter !== current ? 0 : paragraphIndex;
-    positions[book.id] = { chapter: current, paragraph, scroll: scroller.scrollTop };
+    positions[book.id] = { chapter: current, paragraph, scroll: scroller.scrollTop, includesInsights };
     writeData(positionsKey, positions);
   }
 
@@ -69,18 +72,64 @@ function createReader() {
     return `https://openlibrary.org/search?${new URLSearchParams({ q: `${book.title} ${book.author}` })}`;
   }
 
-  function open(nextBook, nextTrigger) {
+  function loadBookInsights(nextBook) {
+    if (nextBook.insights) return Promise.resolve(nextBook.insights);
+    insightsRequest ??= fetch('js/book-insights.json').then((response) => {
+      if (!response.ok) throw new Error('Book insights unavailable');
+      return response.json();
+    }).catch(() => {
+      insightsRequest = undefined;
+      return {};
+    });
+    return insightsRequest.then((catalog) => Object.hasOwn(catalog, nextBook.title) ? catalog[nextBook.title] : null);
+  }
+
+  function renderInsights({ lesson, ideas, tryIt }) {
+    return `<section class="reading-chapter reading-insights" id="reading-chapter-0">
+      <p class="chapter-number">Ghosty’s reading notes</p>
+      <h3>Key takeaways</h3>
+      <div class="insight-lesson">
+        <h4>Main lesson</h4>
+        <p>${escapeHTML(lesson)}</p>
+      </div>
+      <h4>Three ideas worth remembering</h4>
+      <ol>${ideas.map((idea) => `<li>${escapeHTML(idea)}</li>`).join('')}</ol>
+      <div class="insight-practice">
+        <h4>Try it</h4>
+        <p>${escapeHTML(tryIt)}</p>
+      </div>
+    </section>`;
+  }
+
+  async function open(nextBook, nextTrigger) {
+    const requestedOpen = ++openRequest;
+    const insights = await loadBookInsights(nextBook);
+    if (requestedOpen !== openRequest || dialog.open) return;
+
     book = nextBook;
     trigger = nextTrigger;
-    chapters = Array.isArray(book.chapters) ? book.chapters : [];
+    const sourceChapters = Array.isArray(book.chapters) ? book.chapters : [];
+    includesInsights = Boolean(insights);
+    const firstSourceIndex = Number(includesInsights);
+    chapters = [...sourceChapters];
+    if (insights) {
+      chapters.unshift({
+        title: 'Key takeaways',
+        paragraphs: [`Main lesson. ${insights.lesson}`, ...insights.ideas, `Try it. ${insights.tryIt}`],
+      });
+    }
     current = 0;
     paragraphIndex = 0;
     byId('reader-top-title').textContent = book.title;
     const source = book.source;
     const license = 'https://creativecommons.org/licenses/by-sa/4.0/';
-    const restoredScroll = positions[book.id]?.scroll;
-    const sections = chapters.map(({ title, paragraphs }, index) => `<section class="reading-chapter" id="reading-chapter-${index}">
-      <p class="chapter-number">Chapter ${index + 1} of ${chapters.length}</p>
+    const previousPosition = positions[book.id];
+    const restoredScroll = previousPosition?.scroll;
+    const offsetChanged = Boolean(previousPosition?.includesInsights) !== includesInsights;
+    const resumeChapter = Math.max(0, Math.min(chapters.length - 1,
+      (previousPosition?.chapter ?? 0) + firstSourceIndex - Number(Boolean(previousPosition?.includesInsights))));
+    const sections = sourceChapters.map(({ title, paragraphs }, index) => `<section class="reading-chapter" id="reading-chapter-${index + firstSourceIndex}">
+      <p class="chapter-number">Chapter ${index + 1} of ${sourceChapters.length}</p>
       <h3>${escapeHTML(title)}</h3>
       ${paragraphs.map((paragraph) => `<p>${escapeHTML(paragraph)}</p>`).join('')}
     </section>`).join('');
@@ -91,11 +140,12 @@ function createReader() {
       <p class="reading-author">${escapeHTML(book.author)}</p>
       ${saveMarkup(book)}
     </header>
+    ${insights ? renderInsights(insights) : ''}
     ${sections}
     <footer class="reading-end">
       ${source ? `<p>Selected sections from <a href="${escapeHTML(safeArticleURL(source.url))}" target="_blank" rel="noopener">${escapeHTML(source.title)} on Wikipedia</a>,
         by Wikipedia contributors, under <a href="${license}" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>`
-        : `<p>This bookmark opens the book’s catalog listing. <a href="${escapeHTML(safeArticleURL(null))}" target="_blank" rel="noopener">Find it on Open Library</a>.</p>`}
+        : `<p><a href="${escapeHTML(safeArticleURL(null))}" target="_blank" rel="noopener">Find this book on Open Library</a>.</p>`}
       ${chapters.length ? '<button id="reader-completion" class="primary-action" type="button"></button>' : ''}
     </footer>`;
 
@@ -103,18 +153,21 @@ function createReader() {
     chapterList.innerHTML = labels.map(({ title, index }) => (
       `<li><button type="button" data-chapter="${index}">${title}</button></li>`
     )).join('');
-    picker.innerHTML = labels.map(({ title, index }) => `<option value="${index}">${index + 1}. ${title}</option>`).join('');
+    picker.innerHTML = labels.map(({ title, index }) => (
+      `<option value="${index}">${index < firstSourceIndex ? '' : `${index + 1 - firstSourceIndex}. `}${title}</option>`
+    )).join('');
     byId('reader-outline').hidden = !chapters.length;
     dialog.querySelector('.reader-dock').hidden = !chapters.length;
     listen.disabled = !canSpeak;
     listen.title = canSpeak ? '' : 'Audio is unavailable in this browser.';
     byId('reader-rate').disabled = !canSpeak;
     dialog.showModal();
-    scroller.scrollTop = Number.isFinite(restoredScroll) ? restoredScroll : 0;
+    if (offsetChanged && restoredScroll > 0) jumpTo(resumeChapter);
+    else scroller.scrollTop = Number.isFinite(restoredScroll) ? restoredScroll : 0;
     updateCompletion();
     updateProgress();
-    paragraphIndex = positions[book.id]?.chapter === current
-      ? Math.min(chapters[current]?.paragraphs.length - 1 || 0, Number(positions[book.id].paragraph) || 0)
+    paragraphIndex = resumeChapter === current
+      ? Math.max(0, Math.min((chapters[current]?.paragraphs.length ?? 1) - 1, Number(previousPosition?.paragraph) || 0))
       : 0;
     byId('close-reader').focus();
   }

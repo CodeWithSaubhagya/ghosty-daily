@@ -1,3 +1,5 @@
+import bookInsights from './public/js/book-insights.json' with { type: 'json' };
+
 export const BOOK_COUNT = 5;
 export const MIN_WORDS = 400;
 const DAY_MS = 86_400_000;
@@ -40,8 +42,14 @@ const nonfiction = [
   ["Man's Search for Meaning", 'Viktor Frankl'],
 ];
 
-const SKIP_HEADING = /^(?:reception|criticism|reviews?|awards?|editions|publications?|translations?|references|see also|external links|further reading|notes|sources|bibliography|adaptations?|sales|legacy|film|book contents|table of contents|marketing)/i;
+const SKIP_HEADING = /^(?:about the author|author biography|biographical notes|reception|criticism|reviews?|awards?|editions|publications?|translations?|references|see also|external links|further reading|notes|sources|bibliography|adaptations?|sales|legacy|film|book contents|table of contents|marketing)/i;
 const SEARCH_FIELDS = 'key,title,author_name,cover_i,first_publish_year';
+
+export function withBookInsights(book) {
+  return Object.hasOwn(bookInsights, book.title)
+    ? { ...book, insights: bookInsights[book.title] }
+    : book;
+}
 
 export function editionClock(now = new Date()) {
   const day = Math.floor((Number(now) + IST_OFFSET_MS) / DAY_MS);

@@ -1,0 +1,299 @@
+{
+  "The Intelligent Investor": {
+    "lesson": "A quoted price tells you what someone will pay today. Assess what the business is worth before you let that price shape your judgment.",
+    "ideas": [
+      "Think about owning part of a business, including its earnings, debt, and ability to endure a bad year.",
+      "Graham’s fictional Mr. Market offers a new price every day. You can ignore the offer when it gives you no useful opportunity.",
+      "A margin of safety gives an imperfect estimate room to be wrong. A low-looking price alone tells you little."
+    ],
+    "tryIt": "As a paper exercise, compare two estimates of a familiar company’s value and write down the assumptions that make them differ."
+  },
+  "Thinking, Fast and Slow": {
+    "lesson": "Intuition makes everyday decisions possible. Learn to spot situations where your first answer deserves a slower check.",
+    "ideas": [
+      "A number you see first can anchor a later estimate, even when it has little to do with the question.",
+      "Vivid recent events are easy to recall, which can make them seem more common than the evidence suggests.",
+      "When forecasting, consider what happened in similar cases before focusing on the details that make this one feel special."
+    ],
+    "tryIt": "Before estimating how long a project will take, look up the duration of three similar projects and write down a range."
+  },
+  "The Design of Everyday Things": {
+    "lesson": "Good design helps people see what they can do and tells them what happened after they tried it.",
+    "ideas": [
+      "A signifier, such as a label or the shape of a handle, gives a visible clue about the action to take.",
+      "Feedback closes the gap between pressing a control and knowing whether it worked.",
+      "Matching the arrangement of controls to their effects, like stove knobs laid out like the burners, reduces guesswork."
+    ],
+    "tryIt": "Find one confusing control and sketch how you would make its action and result obvious."
+  },
+  "The Tipping Point": {
+    "lesson": "An idea builds momentum when the right people pass along a memorable message under favorable conditions.",
+    "ideas": [
+      "Some people are especially good at connecting groups, sharing knowledge, or persuading others.",
+      "A message that is memorable and easy to repeat has a better chance of traveling.",
+      "Small details in the surroundings can change whether people encounter, trust, or act on a message."
+    ],
+    "tryIt": "Share a study tip with two different groups and ask each person to explain it back in their own words."
+  },
+  "Outliers": {
+    "lesson": "Success grows from practice and effort combined with opportunities, timing, and advantages that are easy to overlook.",
+    "ideas": [
+      "Eligibility dates and other small initial advantages can lead to extra coaching or practice over time.",
+      "The popular ten-thousand-hours example illustrates the importance of access to sustained practice. It gives no guarantee of success.",
+      "Cultural expectations can shape how people communicate and respond to authority, even in familiar settings."
+    ],
+    "tryIt": "List the time, feedback, and equipment someone would need to learn a skill you enjoy. Identify one barrier you could remove."
+  },
+  "The Power of Habit": {
+    "lesson": "To rethink a habit, notice the trigger and the payoff. Those clues show you where a different routine might fit.",
+    "ideas": [
+      "A cue starts the familiar sequence. It can be a time, a place, a feeling, or something you just did.",
+      "The routine is the behavior you repeat. The reward is what makes the sequence worth repeating.",
+      "Duhigg suggests testing which reward you actually want before trying to substitute a routine."
+    ],
+    "tryIt": "When you reach for your phone automatically, note what happened just before and what you hoped scrolling would give you."
+  },
+  "The 7 Habits of Highly Effective People": {
+    "lesson": "Build dependable habits around your priorities, then bring those habits to how you work with other people.",
+    "ideas": [
+      "Begin with the end in mind by describing the outcome before committing to the work.",
+      "Put important work on the calendar before urgent interruptions can fill the available time.",
+      "Listen carefully enough to explain the other person’s view before making your own case."
+    ],
+    "tryIt": "Write one outcome you want from the week and reserve a short block to work toward it."
+  },
+  "The Innovator's Dilemma": {
+    "lesson": "A promising new product can look unattractive to established companies when they evaluate it by the standards of their current customers.",
+    "ideas": [
+      "Sustaining improvements make existing products better on dimensions valued by current customers.",
+      "Some disruptive products start as simpler or cheaper options for overlooked customers and improve over time.",
+      "The incentives that help a company serve its main customers can make it harder to fund a small, uncertain market."
+    ],
+    "tryIt": "When judging a simple new tool, ask who can now do something that was previously too expensive or difficult."
+  },
+  "The Black Swan": {
+    "lesson": "Plan for surprises whose timing you cannot predict, especially when one event can overwhelm years of ordinary outcomes.",
+    "ideas": [
+      "A Black Swan combines surprise and a large impact. Explanations often sound more certain after it happens.",
+      "Past observations can miss rare events, particularly when very large outcomes dominate the total.",
+      "Look at how exposed a plan is to being wrong, as well as how likely it seems to work."
+    ],
+    "tryIt": "Name one surprise that could derail a project and choose a low-cost backup before it happens."
+  },
+  "The Signal and the Noise": {
+    "lesson": "A useful forecast expresses uncertainty and improves when you compare it with what actually happens.",
+    "ideas": [
+      "More data can produce more apparent patterns. Look for relationships that work on examples outside the original sample.",
+      "Probabilities let a forecaster express how uncertain an outcome is and update the estimate as evidence arrives.",
+      "Check calibration over many predictions. Events you assign 70 percent should occur about seven times out of ten."
+    ],
+    "tryIt": "Keep a prediction log with the date, your probability, and the result. Review several entries together."
+  },
+  "The Shallows": {
+    "lesson": "The way you use a medium can train your habits of attention, including how long you stay with a difficult idea.",
+    "ideas": [
+      "Links, notifications, and shortcuts can make exploration easy while encouraging frequent shifts of attention.",
+      "Deep reading gives you time to connect ideas and see how an argument develops across pages.",
+      "Carr asks readers to notice what changes when they move the same reading task from a book to an interrupt-driven screen."
+    ],
+    "tryIt": "Read one article with notifications off and write its main argument from memory before checking it again."
+  },
+  "Silent Spring": {
+    "lesson": "Before applying a powerful solution at scale, follow its effects through the whole system.",
+    "ideas": [
+      "A pesticide used on one species can also affect wildlife, soil, and water.",
+      "Repeated exposure and movement through a food chain can create effects well beyond the place of application.",
+      "Carson calls for investigating consequences and considering targeted alternatives to widespread spraying."
+    ],
+    "tryIt": "Choose a local environmental change and draw one path from its intended effect to an unexpected consequence."
+  },
+  "The Structure of Scientific Revolutions": {
+    "lesson": "Scientists solve problems within shared frameworks. A persistent problem can eventually change the framework itself.",
+    "ideas": [
+      "Normal science uses a field’s accepted concepts and methods to solve the puzzles researchers know how to ask.",
+      "Anomalies are observations a framework handles poorly. A single anomaly seldom overturns a productive framework.",
+      "A new paradigm can change the questions scientists consider worthwhile and the way they interpret familiar evidence."
+    ],
+    "tryIt": "Take a rule you use to explain something and list one observation that would make you reconsider it."
+  },
+  "The Selfish Gene": {
+    "lesson": "Evolution can be understood by tracking which inherited traits help copies of genes survive across generations.",
+    "ideas": [
+      "Dawkins’s word selfish describes the long-term spread of genes. It makes no claim about genes having intentions.",
+      "Helping relatives can promote the spread of shared genetic variants.",
+      "Cooperation can emerge when individuals interact repeatedly and helpful behavior is reciprocated."
+    ],
+    "tryIt": "Take one cooperative behavior in animals and ask what benefits it can provide to the individuals or their relatives."
+  },
+  "A Brief History of Time": {
+    "lesson": "Space, time, and matter are connected. Familiar intuition has limits when you apply it to the earliest universe or a black hole.",
+    "ideas": [
+      "Relativity makes measurements of time and distance depend on motion and gravity.",
+      "Observations support an expanding universe, which invites questions about the conditions in its distant past.",
+      "Black holes bring gravity and quantum physics into the same problem. Hawking radiation is one proposed consequence of that connection."
+    ],
+    "tryIt": "Explain why two clocks might record different elapsed times, using a simple drawing or example."
+  },
+  "Cosmos": {
+    "lesson": "A larger perspective can make ordinary things feel newly connected. Science builds that perspective by linking evidence across scales.",
+    "ideas": [
+      "The atoms around us connect everyday life to processes in earlier generations of stars.",
+      "Looking at distant objects means receiving light that left them long ago.",
+      "Sagan uses the history of discovery to show how instruments and better questions help people revise their picture of the universe."
+    ],
+    "tryIt": "Draw a timeline from the early universe to the formation of Earth and place one familiar object on it."
+  },
+  "The Demon-Haunted World": {
+    "lesson": "Skepticism starts with caring enough about a claim to ask what would make it credible.",
+    "ideas": [
+      "Seek independent confirmation, especially when a claim rests on one striking story.",
+      "Compare plausible alternatives before settling on the first explanation that fits.",
+      "Ask how the claim could be tested and what result would count against it."
+    ],
+    "tryIt": "Pick a surprising claim online. Write down its evidence, one alternative explanation, and a test that would distinguish them."
+  },
+  "Guns, Germs, and Steel": {
+    "lesson": "When comparing historical outcomes, examine geography and access to resources before assuming the differences came from people’s abilities.",
+    "ideas": [
+      "Diamond links the timing of food production to the availability of plants and animals that could be domesticated.",
+      "Food surpluses could support larger populations, specialization, and states.",
+      "The book connects long contact with domesticated animals and dense populations to the spread of infectious diseases. Historians debate how far that explanation can go."
+    ],
+    "tryIt": "For a historical comparison, list both environmental constraints and choices made by the people involved."
+  },
+  "Sapiens: A Brief History of Humankind": {
+    "lesson": "Large groups cooperate through shared beliefs, institutions, and stories that shape what people expect from one another.",
+    "ideas": [
+      "Money and laws work partly because many people act as though the same rules apply.",
+      "Agriculture supported denser settlements and larger societies, while bringing new forms of labor and dependence.",
+      "Harari asks readers to separate a society’s growing power from the well-being of the people living in it."
+    ],
+    "tryIt": "Choose one everyday institution and identify the shared expectations it needs in order to work."
+  },
+  "The Emperor of All Maladies": {
+    "lesson": "Progress against cancer came from treating it as a varied set of diseases and testing which interventions helped under which conditions.",
+    "ideas": [
+      "Different cancers behave in different ways, so a successful treatment for one gives no automatic answer for another.",
+      "Controlled comparisons can show when a plausible treatment does less good or more harm than expected.",
+      "Looking at the biological changes in cancer cells helped researchers identify some targets for more precise interventions."
+    ],
+    "tryIt": "When reading a science headline, identify what was tested, what it was compared with, and which outcomes were measured."
+  },
+  "The Immortal Life of Henrietta Lacks": {
+    "lesson": "Scientific usefulness creates responsibilities toward the people whose bodies and lives made the research possible.",
+    "ideas": [
+      "HeLa cells became widely useful because they could continue growing in a laboratory.",
+      "Henrietta Lacks’s cells were taken during treatment without her knowledge, and her family learned much later about their use.",
+      "The book connects consent and access to questions about who receives recognition and benefits from research."
+    ],
+    "tryIt": "For a project that uses people’s data, write what they should understand before agreeing to take part."
+  },
+  "The Gene: An Intimate History": {
+    "lesson": "Learning how genes work helps explain inheritance. It also raises questions about how cautiously that knowledge should be used.",
+    "ideas": [
+      "Inheritance passes information between generations, but the influence of that information varies by trait and context.",
+      "Many human characteristics involve multiple genes interacting with other factors.",
+      "The book revisits attempts to turn genetic explanations into judgments about people and shows how those claims can outrun evidence."
+    ],
+    "tryIt": "Choose one trait and list questions about its genetic and environmental influences before trying to explain it."
+  },
+  "The Man Who Mistook His Wife for a Hat": {
+    "lesson": "A person’s unusual experience can reveal how many separate mental processes contribute to ordinary perception and action.",
+    "ideas": [
+      "Someone can see individual details but have difficulty recognizing what those details form together.",
+      "Music, routines, and familiar settings can sometimes help a person do things that are otherwise difficult.",
+      "Case histories help readers see people building lives around their abilities and relationships as well as their symptoms."
+    ],
+    "tryIt": "Try describing an object first as isolated details and then as a whole. Notice what your mind normally assembles in an instant."
+  },
+  "The Mismeasure of Man": {
+    "lesson": "Treat a measurement as a tool with assumptions. A precise-looking number can still answer the wrong question.",
+    "ideas": [
+      "Reification happens when an abstract tool or label is treated as if it were a concrete thing.",
+      "Putting complex differences on a single scale can hide the judgment used to create the scale.",
+      "Gould examines how prior beliefs about groups shaped the choice and interpretation of historical measurements."
+    ],
+    "tryIt": "Pick a ranking you encounter, such as a leaderboard, and write what it measures and what it leaves out."
+  },
+  "Gödel, Escher, Bach": {
+    "lesson": "Systems with rules can produce self-reference and patterns that seem richer than the steps that generate them.",
+    "ideas": [
+      "A formal system can generate patterns by following symbol rules regardless of how those symbols are interpreted.",
+      "Self-reference appears in different forms in logic, art, and music. Hofstadter uses these forms to build intuition across fields.",
+      "Gödel’s incompleteness work shows limits on what sufficiently powerful formal systems can prove by their own rules."
+    ],
+    "tryIt": "Write a short set of rules for making a pattern, then see if you can make the pattern refer back to its own rules."
+  },
+  "Amusing Ourselves to Death": {
+    "lesson": "The form of a medium changes what a public conversation rewards and how long people stay with an argument.",
+    "ideas": [
+      "Television favors images, short scenes, and changes of pace, all of which affect how an argument is presented.",
+      "Information delivered in quick succession can feel disconnected from what the viewer can understand or act on.",
+      "Postman asks what happens when education, news, and politics all take on the conventions of entertainment."
+    ],
+    "tryIt": "Compare a short video and a written article on the same issue. Note what each format made easy to explain."
+  },
+  "Understanding Media": {
+    "lesson": "To understand a medium, examine what its form changes about everyday life, including the effects it has across different kinds of content.",
+    "ideas": [
+      "A technology can change how fast messages travel, who participates, and when people are available to each other.",
+      "McLuhan treats media as extensions of human abilities, such as seeing at a distance or remembering information.",
+      "Changes in scale and pace can matter even when a medium carries familiar stories or conversations."
+    ],
+    "tryIt": "Compare arranging a meeting by letter, phone call, and group chat. Notice how the tool changes expectations."
+  },
+  "The Death and Life of Great American Cities": {
+    "lesson": "Observe how people use a neighborhood throughout the day before deciding what its streets and buildings need.",
+    "ideas": [
+      "Mixed uses bring people onto streets for different reasons and at different times.",
+      "Active sidewalks let neighbors and shopkeepers notice what is happening around them.",
+      "Short blocks and buildings of different ages can support varied routes, rents, and activities."
+    ],
+    "tryIt": "Walk the same block at two times of day and note which places keep people coming and going."
+  },
+  "The Wealth of Nations": {
+    "lesson": "A society can produce more when people specialize and exchange the results of their work.",
+    "ideas": [
+      "The pin factory illustrates how separating a job into repeatable tasks can raise output.",
+      "The size of a market affects how far specialization can go. A highly specialized worker needs enough customers.",
+      "Smith considers public responsibilities alongside exchange, including some works and institutions individuals have little incentive to provide."
+    ],
+    "tryIt": "Take a small group task and compare doing every step alone with dividing steps among people who can coordinate."
+  },
+  "Walden": {
+    "lesson": "Pay attention to what you trade your time for. Simplifying some commitments can make room for what matters to you.",
+    "ideas": [
+      "Thoreau uses the cabin experiment to examine how much labor goes into meeting ordinary needs.",
+      "Close observation makes one familiar place a source of change and interest across seasons.",
+      "The book invites readers to examine routines they follow mostly because those routines are expected."
+    ],
+    "tryIt": "For one day, record where your time goes and identify a single commitment you would choose again deliberately."
+  },
+  "The Right Stuff": {
+    "lesson": "The qualities people admire in a dangerous job are shaped by both the work and the stories told about it.",
+    "ideas": [
+      "Test pilots develop a culture around staying composed while working with unreliable, high-risk machines.",
+      "The space program presented astronauts to the public in a different way than test pilots had traditionally been seen.",
+      "Wolfe contrasts how the people doing risky work describe themselves with how institutions and the press turn them into heroes."
+    ],
+    "tryIt": "Compare an account of a difficult job written by someone doing it with a public profile of the same work."
+  },
+  "The Double Helix": {
+    "lesson": "Scientific discovery includes the work of fitting different kinds of evidence into one convincing explanation.",
+    "ideas": [
+      "Building a model helped researchers test whether an idea could agree with the physical and chemical evidence.",
+      "X-ray diffraction data were important in constraining the possible structure of DNA.",
+      "Watson’s account is one participant’s perspective. The discovery depended on contributions from several researchers, including Rosalind Franklin and Maurice Wilkins."
+    ],
+    "tryIt": "When reading an account of a discovery, list who gathered evidence, who built the explanation, and who is telling the story."
+  },
+  "Man's Search for Meaning": {
+    "lesson": "Meaning can give people direction through what they do, whom they care about, and how they respond to circumstances they cannot change.",
+    "ideas": [
+      "Frankl describes work, relationships, and the stance one takes toward unavoidable suffering as possible sources of meaning.",
+      "His experience in Nazi concentration camps gives his account a historical context that should be kept in view.",
+      "Logotherapy focuses on the particular responsibilities or purposes a person can discover in their own life."
+    ],
+    "tryIt": "Name one person or project that matters to you and choose a small action that serves it this week."
+  }
+}
