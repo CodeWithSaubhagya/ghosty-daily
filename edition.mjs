@@ -2,7 +2,7 @@ export const BOOK_COUNT = 5;
 export const MIN_WORDS = 400;
 const DAY_MS = 86_400_000;
 const IST_OFFSET_MS = 330 * 60_000;
-const SOURCE = 'Ghosty/1.0 (noncommercial book discovery)';
+const SOURCE = 'Ghosty/1.0 (https://github.com/CodeWithSaubhagya/ghosty-daily)';
 
 const nonfiction = [
   ['The Intelligent Investor', 'Benjamin Graham'],

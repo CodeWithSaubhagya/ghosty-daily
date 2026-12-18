@@ -242,14 +242,21 @@ function createReader() {
     updateCompletion();
   });
 
-  byId('close-reader').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => {
+  function closeReader() {
     clearTimeout(saveTimer);
     cancelAnimationFrame(frame);
+    updateProgress();
     savePosition();
     stopSpeaking();
     settings.open = false;
+    dialog.close();
     (trigger?.isConnected ? trigger : document.querySelector('[data-page][aria-current]'))?.focus();
+  }
+
+  byId('close-reader').addEventListener('click', closeReader);
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeReader();
   });
 
   return { open, updateCompletion, get book() { return book; } };
