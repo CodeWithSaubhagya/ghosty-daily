@@ -7,6 +7,7 @@ function createReader() {
   const chapterList = byId('chapter-list');
   const picker = byId('chapter-picker');
   const listen = byId('reader-listen');
+  const listenLabel = byId('reader-listen-label');
   const meter = byId('reader-meter');
   const settings = dialog.querySelector('.reader-settings');
   const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
@@ -161,7 +162,12 @@ function createReader() {
     const wasSpeaking = Boolean(speech);
     speech = undefined;
     if (wasSpeaking) synth.cancel();
-    listen.textContent = 'Listen';
+    setPlaybackLabel('Listen');
+  }
+
+  function setPlaybackLabel(label) {
+    listenLabel.textContent = label;
+    listen.toggleAttribute('data-playing', label === 'Pause');
   }
 
   function speakNext(chapterIndex, paragraph) {
@@ -174,7 +180,7 @@ function createReader() {
     utterance.rate = Number(byId('reader-rate').value);
     speech = utterance;
     spokenChapter = chapterIndex;
-    listen.textContent = 'Pause';
+    setPlaybackLabel('Pause');
     utterance.onend = () => {
       if (utterance !== speech) return;
       if (paragraph + 1 < chapters[chapterIndex].paragraphs.length) {
@@ -201,10 +207,10 @@ function createReader() {
       speakNext(current, paragraphIndex);
     } else if (synth.paused) {
       synth.resume();
-      listen.textContent = 'Pause';
+      setPlaybackLabel('Pause');
     } else {
       synth.pause();
-      listen.textContent = 'Resume';
+      setPlaybackLabel('Resume');
     }
   });
 

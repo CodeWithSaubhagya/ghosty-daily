@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f2ee">
+  <meta name="theme-color" content="#15121c">
   <meta name="description" content="Five nonfiction books a day, with chapter-based readings you can read or listen to.">
   <title>The Daily Five | Ghosty</title>
   <link rel="icon" href="icons/ghosty.svg" type="image/svg+xml">
@@ -76,7 +76,7 @@
             <option value="standard">Standard</option><option value="large">Large</option><option value="largest">Extra large</option>
           </select></label>
           <label>Theme <select id="reader-theme">
-            <option value="paper">Paper</option><option value="white">Bright</option><option value="night">Night</option>
+            <option value="night" selected>Dark</option><option value="paper">Paper</option><option value="white">Bright</option>
           </select></label>
         </div>
       </details>
@@ -90,20 +90,30 @@
         </aside>
       </div>
     </div>
-    <footer class="reader-dock">
+    <footer class="reader-dock" aria-label="Reading controls">
       <label class="reader-picker">Chapter <select id="chapter-picker" aria-label="Jump to chapter"></select></label>
-      <div class="reader-navigation" aria-label="Chapter controls">
-        <button id="chapter-previous" class="reader-button" type="button" aria-label="Previous chapter">←</button>
-        <button id="reader-listen" class="reader-button listen-button" type="button">Listen</button>
-        <button id="chapter-next" class="reader-button" type="button" aria-label="Next chapter">→</button>
+      <div class="reader-progress">
+        <div class="reader-progress-label">
+          <span>Reading progress</span>
+          <span id="reader-percent"></span>
+        </div>
+        <progress id="reader-meter" max="100" value="0" aria-label="Reading progress"></progress>
       </div>
-      <label id="reader-rate-label">Speed <select id="reader-rate">
+      <div class="reader-navigation" role="group" aria-label="Chapter and playback controls">
+        <button id="chapter-previous" class="reader-button chapter-button" type="button" aria-label="Previous chapter" title="Previous chapter">
+          <span class="chapter-arrow" aria-hidden="true"></span>
+        </button>
+        <button id="reader-listen" class="reader-button listen-button" type="button">
+          <span class="playback-icon" aria-hidden="true"></span>
+          <span id="reader-listen-label">Listen</span>
+        </button>
+        <button id="chapter-next" class="reader-button chapter-button" type="button" aria-label="Next chapter" title="Next chapter">
+          <span class="chapter-arrow" aria-hidden="true"></span>
+        </button>
+      </div>
+      <label id="reader-rate-label">Speed <select id="reader-rate" aria-label="Playback speed">
         <option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option>
       </select></label>
-      <div class="reader-progress">
-        <progress id="reader-meter" max="100" value="0" aria-label="Reading progress"></progress>
-        <span id="reader-percent"></span>
-      </div>
     </footer>
   </dialog>
   <p class="sr-only" id="status" role="status"></p>
