@@ -1,0 +1,56 @@
+name: Publish the Daily Five
+
+on:
+  schedule:
+    - cron: '30 18 * * *' # 12:00 AM IST
+    - cron: '50 18 * * *' # Retry any missed or failed midnight edition
+  workflow_dispatch:
+
+concurrency:
+  group: ghosty-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: editions
+          path: edition-state
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Fetch and build today's edition
+        run: node scripts/build-edition.mjs edition-state/current.json public/api/today.json
+      - name: Save the edition for tomorrow's rotation
+        working-directory: edition-state
+        run: |
+          if git diff --quiet -- current.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add current.json
+          git commit -m 'Save daily edition'
+          git push origin HEAD:refs/heads/editions
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish

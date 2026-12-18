@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ee">
+  <meta name="description" content="Five nonfiction books a day, with chapter-based readings you can read or listen to.">
+  <title>The Daily Five | Ghosty</title>
+  <link rel="icon" href="icons/ghosty.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/books.js" defer></script>
+  <script src="js/reader.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="#today"><img src="icons/ghosty.svg" width="34" height="34" alt="">Ghosty<span>.</span></a>
+      <nav class="navigation" aria-label="Reading shelves">
+        <a href="#today" data-page="today">Today</a>
+        <a href="#saved" data-page="saved">Saved<span id="saved-count" hidden></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section id="today" aria-labelledby="today-title">
+      <header class="page-heading">
+        <div>
+          <p class="edition"><span class="edition-dot"></span><time id="edition-date"></time></p>
+          <h1 id="today-title" tabindex="-1">The Daily Five<span>.</span></h1>
+          <p>Discover five nonfiction books. Read at your pace or listen.</p>
+        </div>
+        <div class="progress" aria-label="Today’s reading progress" hidden>
+          <div class="progress-markers" id="progress-markers" aria-hidden="true"></div>
+          <span id="progress-label"></span>
+        </div>
+      </header>
+      <p id="edition-status" class="empty-state" role="status">Finding today’s books…</p>
+      <div id="featured"></div>
+      <section class="more-section" aria-labelledby="more-title" hidden>
+        <h2 id="more-title">More in today’s edition</h2>
+        <div id="daily-books" class="book-grid"></div>
+      </section>
+    </section>
+
+    <section id="saved" hidden aria-labelledby="saved-title">
+      <header class="page-heading">
+        <div>
+          <h1 id="saved-title">Your saved books<span>.</span></h1>
+          <p>Pick up where you left off, even after the daily edition changes.</p>
+        </div>
+      </header>
+      <div id="saved-books" class="book-grid"></div>
+      <div id="saved-empty" class="empty-state" hidden>
+        <h2>No saved books yet</h2>
+        <p>Use the bookmark button on any book to save it here.</p>
+        <a class="primary-action" href="#today">See today’s books</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="frame site-footer">
+    <span>Ghosty</span>
+    <span>New picks every day at midnight IST.</span>
+  </footer>
+
+  <dialog id="reader" aria-labelledby="reader-title">
+    <header class="reader-bar">
+      <button id="close-reader" class="reader-button" type="button">← Back to books</button>
+      <span id="reader-top-title"></span>
+      <details class="reader-settings">
+        <summary>Text settings</summary>
+        <div class="settings-panel">
+          <label>Text size <select id="reader-size">
+            <option value="standard">Standard</option><option value="large">Large</option><option value="largest">Extra large</option>
+          </select></label>
+          <label>Theme <select id="reader-theme">
+            <option value="paper">Paper</option><option value="white">Bright</option><option value="night">Night</option>
+          </select></label>
+        </div>
+      </details>
+    </header>
+    <div class="reader-scroll" tabindex="0" aria-label="Book reading">
+      <div class="reader-layout">
+        <article id="reader-content" class="reader-content"></article>
+        <aside id="reader-outline" class="reader-outline" aria-labelledby="outline-title">
+          <h2 id="outline-title">Chapters</h2>
+          <ol id="chapter-list"></ol>
+        </aside>
+      </div>
+    </div>
+    <footer class="reader-dock">
+      <label class="reader-picker">Chapter <select id="chapter-picker" aria-label="Jump to chapter"></select></label>
+      <div class="reader-navigation" aria-label="Chapter controls">
+        <button id="chapter-previous" class="reader-button" type="button" aria-label="Previous chapter">←</button>
+        <button id="reader-listen" class="reader-button listen-button" type="button">Listen</button>
+        <button id="chapter-next" class="reader-button" type="button" aria-label="Next chapter">→</button>
+      </div>
+      <label id="reader-rate-label">Speed <select id="reader-rate">
+        <option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option>
+      </select></label>
+      <div class="reader-progress">
+        <progress id="reader-meter" max="100" value="0" aria-label="Reading progress"></progress>
+        <span id="reader-percent"></span>
+      </div>
+    </footer>
+  </dialog>
+  <p class="sr-only" id="status" role="status"></p>
+</body>
+</html>
