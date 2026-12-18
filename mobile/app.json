@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Ghosty",
+    "slug": "ghosty-daily",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#15121c",
+    "platforms": [
+      "android"
+    ],
+    "android": {
+      "package": "com.codewithsaubhagya.ghosty",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#6243A7"
+      }
+    }
+  }
+}
